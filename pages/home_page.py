@@ -1,5 +1,13 @@
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+
+class Locators:
+    """
+    Locators for elements in HomePage object
+    """
+    SIGNUP_LOGIN = (By.LINK_TEXT, 'Signup / Login')
+    CONSENT = (By.CLASS_NAME, 'fc-button-label')
 
 class HomePage:
     def __init__(self, driver):
@@ -32,3 +40,16 @@ class HomePage:
         """
         wait = WebDriverWait(self.driver, timeout)
         return wait.until(EC.element_to_be_clickable(locator))
+
+    def click_consent(self):
+        """
+        Clicks on consent to proceed further
+        """
+        self.wait_for_element_to_be_clickable(Locators.CONSENT).click()
+
+
+    def click_login(self):
+        """
+        Clicks on Signup/Login link
+        """
+        self.wait_for_element_to_be_clickable(Locators.SIGNUP_LOGIN).click()
