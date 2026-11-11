@@ -17,8 +17,4 @@ def test_successful_signup_start(driver):
     login_page.enter_email(reg_data.EMAIL)
     login_page.click_signup()
 
-    # WebDriverWait(driver, 10).until(
-    #     EC.url_contains("/signup")
-    # )
-    sleep(5)
     assert driver.current_url.endswith("/signup")
