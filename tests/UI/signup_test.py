@@ -31,7 +31,7 @@ def test_successful_signup(driver):
     signup_page.enter_zipcode(reg_data.POSTAL_CODE)
     signup_page.enter_mobile_number(reg_data.PHONE)
     signup_page.click_create_account()
-    sleep(5)
+    assert driver.current_url.endswith("/account_created")
+    signup_page.click_continue()
 
-    # Assert
-    driver.current_url.endswith("/account_created")
+    assert driver.current_url == "https://automationexercise.com/"

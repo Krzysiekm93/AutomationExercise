@@ -26,6 +26,8 @@ class Locators:
     AD_IFRAME = (By.CSS_SELECTOR, "iframe[title='Advertisement']")
     CREATE_ACCOUNT_BUTTON = (By.CSS_SELECTOR, "button[data-qa='create-account']")
 
+    CONTINUE = (By.CSS_SELECTOR, "[data-qa='continue-button']")
+
 
 class SignupPage(HomePage):
     """
@@ -115,3 +117,6 @@ class SignupPage(HomePage):
             Locators.CREATE_ACCOUNT_BUTTON
         )
         self.driver.execute_script("arguments[0].click();", button)
+
+    def click_continue(self):
+        self.wait_for_element_to_be_clickable(Locators.CONTINUE).click()
