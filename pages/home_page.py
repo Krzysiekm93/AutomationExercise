@@ -8,6 +8,7 @@ class Locators:
     """
     SIGNUP_LOGIN = (By.LINK_TEXT, 'Signup / Login')
     CONSENT = (By.CLASS_NAME, 'fc-button-label')
+    PRODUCTS = (By.CSS_SELECTOR, "a[href='/products']")
 
 class HomePage:
     def __init__(self, driver):
@@ -47,6 +48,11 @@ class HomePage:
         """
         self.wait_for_element_to_be_clickable(Locators.CONSENT).click()
 
+    def click_products(self):
+        """
+        Clicks on Products link
+        """
+        self.wait_for_element_to_be_clickable(Locators.PRODUCTS).click()
 
     def click_login(self):
         """
